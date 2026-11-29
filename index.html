@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>総合英語 3・4章 単語カード</title>
+<style>
+:root{--bg:#eef2f5;--card:#fff;--ink:#14213d;--sub:#5b6b80;--line:#d5dde5;--ok:#1b7f5c;--ng:#b3382c;--acc:#2457c5;--accink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#172230;--ink:#e8eef5;--sub:#9aa9ba;--line:#263447;--ok:#4cc38a;--ng:#ff7a6b;--acc:#7aa2ff;--accink:#0f1620;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1620;--card:#172230;--ink:#e8eef5;--sub:#9aa9ba;--line:#263447;--ok:#4cc38a;--ng:#ff7a6b;--acc:#7aa2ff;--accink:#0f1620;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;line-height:1.6}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:18px;margin:0 0 10px;font-weight:700}
+#stats{display:flex;gap:18px;font-size:13px;color:var(--sub)}
+#stats b{font-size:20px;color:var(--ink);margin-right:4px;font-variant-numeric:tabular-nums}
+#modes{display:flex;gap:8px;margin:16px 0}
+.chip{flex:1;height:40px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:20px;font:inherit;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;min-height:340px;display:flex;flex-direction:column}
+.tag{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:22px}
+.tag span{font-variant-numeric:tabular-nums}
+.q{font-size:26px;line-height:1.4;margin:0 0 24px;font-weight:700}
+.q.en{font-family:Georgia,"Times New Roman",serif;font-size:36px;font-weight:400;overflow-wrap:anywhere}
+.a{margin:0 0 8px;font-size:30px;font-family:Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.a.ja{font-family:inherit;font-size:24px;font-weight:700}
+.ok{color:var(--ok)}.ng{color:var(--ng)}
+.verdict{font-size:14px;font-weight:700;margin:0 0 4px}
+.yours{font-size:14px;color:var(--sub);margin:0 0 8px}
+#ans{width:100%;height:52px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:20px;padding:0 14px;margin-bottom:12px}
+#ans:focus{outline:none;border-color:var(--acc)}
+.acts{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:18px}
+.row{display:flex;gap:10px}
+button{font:inherit;cursor:pointer}
+.pri,.sec{height:52px;border-radius:12px;font-size:16px;font-weight:700;flex:1;border:2px solid var(--acc)}
+.pri{background:var(--acc);color:var(--accink)}
+.sec{background:transparent;color:var(--acc)}
+.link{background:none;border:none;color:var(--sub);font-size:13px;text-decoration:underline;padding:8px 0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:22px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+#foot{font-size:12px;color:var(--sub);margin:8px 0 0}
+.done p{color:var(--sub);margin:0 0 16px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>総合英語 3・4章 単語カード</h1>
+<div id="stats"></div>
+<nav id="modes"></nav>
+<section id="card" aria-live="polite"></section>
+<div class="bar"><i id="bar"></i></div>
+<p id="foot"></p>
+<button id="reset" class="link">進み具合をリセット</button>
+</main>
+<script>
+const RAW=`w|available|利用できる|42
+w|helpful|役に立つ|42
+w|pleasure|喜び|42
+w|reference|参考（文献）|42
+w|diligent|勤勉な|42
+w|My pleasure|どういたしまして|42
+w|philosophy|哲学|44
+w|copy|（本などの）冊、コピー|44
+w|bookshelf|本棚|44
+w|quote|引用（する）、引用文|44
+w|impressive|印象的な|44
+w|classic|古典（の）|44
+w|well-known|よく知られた|44
+w|folk tale|民話|44
+w|constantly|絶えず|46
+w|lie|うそ（をつく）|46
+w|liar|うそつき|46
+w|model|型、モデル|46
+w|shepherd|羊飼い|46
+w|sheep|羊|46
+w|grass|草|46
+w|once again|もう一度|46
+w|to one’s surprise|驚いたことに|46
+w|at the end of|～の終わりに|46
+w|shout out|大声で叫ぶ|46
+w|come out|出てくる|46
+w|run out|走り出る|46
+w|bloom|花が咲く|48
+w|honest|正直な|48
+w|greedy|欲張りな|48
+w|cherish|大切にする|48
+w|bark|ほえる|48
+w|coin|硬貨|48
+w|jealous|嫉妬した、ねたんだ|48
+w|fortune|幸運、財産|48
+w|grief|深い悲しみ|48
+w|ash|灰|48
+w|sprinkle|（振り）まく|48
+w|reward|報いる、報酬|48
+w|generously|気前よく|48
+w|lord|殿様、領主|48
+w|kindness|親切|48
+w|proverb|ことわざ|48
+w|dig up|掘り起こす|48
+w|be jealous of|～をねたむ|48
+w|come into|～に入る|48
+w|bill|紙幣|66
+w|sunk|沈んだ（sinkの過去分詞）|66
+w|navy|海軍|66
+w|code|暗号|66
+w|brilliant|優秀な、すばらしい|66
+w|mathematician|数学者|66
+w|coded|暗号化された|66
+w|clothing|衣類|66
+w|feature|特集する、呼び物にする|66
+w|creation|創造、創作|68
+w|artificial intelligence|人工知能|68
+w|imitation|模倣、まね|68
+w|method|方法|68
+w|questioner|質問者|68
+w|writing|書くこと、文書|68
+w|judge|判断する、審査員|68
+w|search|探す、検索する|68
+w|carry out|実行する|68
+w|think of|～を考えつく|68
+w|in writing|書面で|68
+w|average|平均（の）|78
+w|creative|創造的な|78
+w|irritated|いらいらした|78
+w|athletic|運動競技の、運動が得意な|78
+w|percentage|割合、パーセンテージ|78
+t|foolish|愚かな|43
+t|football|サッカー（英）|43
+t|careless|不注意な|43
+t|clever|賢い|43
+t|silly|ばかな|43
+t|selfish|わがままな|43
+t|basic|基本的な|43
+t|skill|技術、技能|43
+t|run around|走り回る|43
+t|all day|一日中|43
+t|teamwork|チームワーク、協力|45
+t|latest|最新の|45
+t|jog|ジョギングする|47
+t|blow|（風が）吹く|47
+t|bush|茂み|47
+t|shut|閉める|47
+t|notice|気づく|47
+t|wildly|激しく、乱暴に|47
+t|scold|しかる|47
+t|cross|横切る、渡る|47
+t|concentrate|集中する|49
+t|knowledge|知識|49
+t|fantasy|空想、ファンタジー|51
+t|fiction|小説、作り話|51
+t|literature|文学|51
+t|legend|伝説|51
+t|mystery|謎、神秘|51
+t|myth|神話|51
+t|symbolize|象徴する|51
+t|theory|説、理論|51
+t|version|版、バージョン|51
+t|professor|教授|67
+t|file|ファイル（に保存する）|67
+t|experiment|実験|67
+t|advertise|宣伝する、広告する|67
+t|comment|コメント、意見|67
+t|comedian|コメディアン、喜劇役者|69
+t|designer|デザイナー|69
+t|beautifully|美しく|69
+t|affirmative|肯定の、賛成の|71
+t|side|側、立場|71
+t|argue|主張する、議論する|71
+t|debate|討論、ディベート|71
+t|evidence|証拠|71
+t|negative|否定の、反対の|71
+t|perspective|視点、見方|71
+t|rebuttal|反論|71
+t|resolution|論題、決議|71
+t|addiction|依存、中毒|71
+t|addict|中毒にする、依存させる|71
+t|interact|交流する、影響し合う|71
+t|back up|裏づける、支持する|71
+t|connect|つながる、つなぐ|71
+t|cyberbullying|ネットいじめ|71
+t|harassment|嫌がらせ|71
+t|be addicted to|～に依存している|71
+t|connect with|～とつながる|71`;
+const cards=RAW.split("\n").map((l,i)=>{const [m,en,ja,p]=l.split("|");return{id:i,m,en,ja,p}});
+const KEY="eigo34-srs-v1",D=864e5,IV=[6e5,D,3*D,7*D,14*D,30*D],BASE=10;
+let S={cards:{},day:"",nc:0,extra:0};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=ms=>ms<36e5?Math.max(1,Math.round(ms/6e4))+"分":ms<D?Math.round(ms/36e5)+"時間":Math.round(ms/D)+"日";
+let F="all",queue=[],phase=0,res=null,typed="";
+const pool=()=>cards.filter(c=>F==="all"||c.m===F);
+function build(){
+  const now=Date.now(),today=new Date().toDateString();
+  if(S.day!==today){S.day=today;S.nc=0;S.extra=0}
+  const p=pool();
+  const due=p.filter(c=>S.cards[c.id]&&S.cards[c.id].d<=now).sort((a,b)=>S.cards[a.id].d-S.cards[b.id].d);
+  const room=Math.max(0,BASE+S.extra-S.nc);
+  const fresh=shuf(p.filter(c=>!S.cards[c.id])).slice(0,room);
+  queue=due.concat(fresh);phase=0;res=null;typed="";
+}
+function mark(ok){
+  const c=queue.shift(),st=S.cards[c.id];
+  if(!st)S.nc++;
+  const b=ok?Math.min((st?st.b:0)+1,5):0;
+  S.cards[c.id]={b,d:Date.now()+IV[b]};
+  if(!ok)queue.push(c);
+  save();phase=0;res=null;typed="";render();
+}
+function check(){const a=$("ans"),c=queue[0];typed=a?a.value:"";res=norm(typed)===norm(c.en);phase=1;render()}
+function reveal(){phase=1;render()}
+function setF(k){F=k;build();render()}
+function more(){S.extra+=10;save();build();render()}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";speechSynthesis.speak(u)}catch(e){}}
+function render(){
+  const now=Date.now(),p=pool();
+  const nNew=p.filter(c=>!S.cards[c.id]).length;
+  const nDue=p.filter(c=>S.cards[c.id]&&S.cards[c.id].d<=now).length;
+  const nMas=p.filter(c=>S.cards[c.id]&&S.cards[c.id].b>=4).length;
+  $("stats").innerHTML=`<span><b>${nNew}</b>未学習</span><span><b>${nDue}</b>復習待ち</span><span><b>${nMas}</b>定着</span>`;
+  $("modes").innerHTML=[["all","すべて"],["w","書く"],["t","訳す"]].map(([k,n])=>`<button class="chip${F===k?" on":""}" onclick="setF('${k}')">${n}</button>`).join("");
+  $("bar").style.width=(p.length?nMas/p.length*100:0)+"%";
+  $("foot").textContent=`定着 ${nMas} / ${p.length}語（次の復習が14日以上先になった単語）`;
+  const c=queue[0],el=$("card");
+  if(!c){
+    const nxt=p.map(x=>S.cards[x.id]).filter(s=>s&&s.d>now).map(s=>s.d).sort((a,b)=>a-b)[0];
+    el.innerHTML=`<div class="done"><p class="q">ここまでです</p>${nxt?`<p>次の復習は約${fmt(nxt-now)}後です。</p>`:""}${nNew?`<div class="acts"><button class="pri" onclick="more()">新しい単語をさらに10語</button></div>`:""}</div>`;
+    return;
+  }
+  let h=`<div class="tag">${c.m==="w"?"書く（日本語→英語）":"訳す（英語→日本語）"}<span>p.${c.p}／残り${queue.length}</span></div>`;
+  if(c.m==="w"){
+    h+=`<p class="q">${esc(c.ja)}</p>`;
+    if(!phase){
+      h+=`<input id="ans" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="英語で入力（${c.en.length}文字）"><div class="acts"><button class="pri" onclick="check()">答え合わせ</button></div>`;
+    }else{
+      h+=`<p class="verdict ${res?"ok":"ng"}">${res?"正解":"不正解"}</p><p class="a ${res?"ok":"ng"}">${esc(c.en)}</p>`;
+      if(!res)h+=`<p class="yours">あなたの答え：${typed?esc(typed):"（未入力）"}</p>`;
+      h+=`<button class="link" onclick="say('${c.en.replace(/’/g,"\\'")}')">発音を聞く</button><div class="acts">`+(res
+        ?`<button class="pri" onclick="mark(true)">次へ</button><button class="link" onclick="mark(false)">覚えていなかった</button>`
+        :`<button class="pri" onclick="mark(false)">もう一度出す</button><button class="link" onclick="mark(true)">スペルミスだけ（正解にする）</button>`)+`</div>`;
+    }
+  }else{
+    h+=`<p class="q en">${esc(c.en)}</p><button class="link" onclick="say('${c.en.replace(/’/g,"\\'")}')" style="align-self:flex-start">発音を聞く</button>`;
+    if(!phase)h+=`<div class="acts"><button class="pri" onclick="reveal()">答えを見る</button></div>`;
+    else h+=`<p class="a ja">${esc(c.ja)}</p><div class="acts"><div class="row"><button class="sec" onclick="mark(false)">まだ</button><button class="pri" onclick="mark(true)">覚えた</button></div></div>`;
+  }
+  el.innerHTML=h;
+  const a=$("ans");if(a){a.focus();a.onkeydown=e=>{if(e.key==="Enter")check()}}
+}
+let rt;
+$("reset").onclick=function(){
+  if(this.dataset.arm){S={cards:{},day:"",nc:0,extra:0};save();build();render();this.textContent="進み具合をリセット";delete this.dataset.arm;clearTimeout(rt)}
+  else{this.dataset.arm=1;this.textContent="もう一度押すとリセットします";rt=setTimeout(()=>{this.textContent="進み具合をリセット";delete this.dataset.arm},4000)}
+};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!queue.length){build();render()}});
+build();render();
+</script>
+</body>
+</html>
